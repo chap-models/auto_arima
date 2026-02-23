@@ -1,0 +1,25 @@
+name: auto-arima-chap
+
+target: disease_cases
+
+supported_period_type: month
+
+allow_free_additional_continuous_covariates: false
+
+
+docker_env: 
+  image: ghcr.io/dhis2-chap/docker_for_madagascararima:master
+
+entry_points:
+  train:
+    parameters:
+      train_data: path
+      model: str
+    command: "Rscript train.R {train_data} {model}"
+  predict:
+    parameters:
+      historic_data: path
+      future_data: path
+      model: str
+      out_file: path
+    command: "Rscript predict.R {model} {historic_data} {future_data} {out_file}"
